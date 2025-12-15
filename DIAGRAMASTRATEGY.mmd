@@ -1,22 +1,39 @@
 classDiagram
-    class RutaStrategy {
-        +calcularRuta(origen, destino)
+    %% Interfaz Strategy
+    class CompressionStrategy {
+        <<interface>>
+        +compress(file: string): string
     }
 
-    class RutaRapida
-    class RutaEconomica
-    class RutaSegura
-    class RutaEcologica
-
-    RutaStrategy <|.. RutaRapida
-    RutaStrategy <|.. RutaEconomica
-    RutaStrategy <|.. RutaSegura
-    RutaStrategy <|.. RutaEcologica
-
-    class NavegadorEnvio {
-        -strategy: RutaStrategy
-        +setStrategy(strategy)
-        +generarRuta(origen, destino)
+    %% Estrategias concretas
+    class FastCompression {
+        +compress(file: string): string
     }
 
-    NavegadorEnvio --> RutaStrategy
+    class BalancedCompression {
+        +compress(file: string): string
+    }
+
+    class MaximumCompression {
+        +compress(file: string): string
+    }
+
+    %% Contexto
+    class Compressor {
+        -strategy: CompressionStrategy
+        +setStrategy(strategy: CompressionStrategy): void
+        +compressFile(file: string): string
+    }
+
+    %% Relaciones
+    CompressionStrategy <|.. FastCompression
+    CompressionStrategy <|.. BalancedCompression
+    CompressionStrategy <|.. MaximumCompression
+
+    Compressor o-- CompressionStrategy
+
+    %% Cliente
+    class Main {
+        +main()
+    }
+    Main --> Compressor
