@@ -1,0 +1,22 @@
+classDiagram
+    class RutaStrategy {
+        +calcularRuta(origen, destino)
+    }
+
+    class RutaRapida
+    class RutaEconomica
+    class RutaSegura
+    class RutaEcologica
+
+    RutaStrategy <|.. RutaRapida
+    RutaStrategy <|.. RutaEconomica
+    RutaStrategy <|.. RutaSegura
+    RutaStrategy <|.. RutaEcologica
+
+    class NavegadorEnvio {
+        -strategy: RutaStrategy
+        +setStrategy(strategy)
+        +generarRuta(origen, destino)
+    }
+
+    NavegadorEnvio --> RutaStrategy
